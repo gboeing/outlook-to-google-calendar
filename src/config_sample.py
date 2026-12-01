@@ -1,7 +1,9 @@
 # outlook
 outlook_client_id = "your-client-id-here"
 outlook_client_secret = "your-client-secret-here"
-outlook_scopes = ["basic", "calendar"]
+outlook_tenant_id = "your-tenant-id-here"
+outlook_redirect_uri = "http://localhost:8400/"
+outlook_scopes = ["calendar"]
 outlook_token_path = "./src/credentials/"
 outlook_token_filename = "outlook_token.txt"
 previous_days = 40  # retrieve this many past days of events

@@ -1,3 +1,4 @@
+*.code-workspace
 src/events_ts.json
 src/config.py
 src/log.txt

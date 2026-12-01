@@ -129,7 +129,9 @@ def test_get_event_timestamps() -> None:
 
 def test_create_outlook_account_does_not_sign_in() -> None:
     """Construct the account without requesting browser sign-in or calendar data."""
-    assert isinstance(otg.create_outlook_account(), Account)
+    account = otg.create_outlook_account()
+    assert isinstance(account, Account)
+    assert account.con.tenant_id == otg.config.outlook_tenant_id
 
 
 def test_unattended_outlook_authentication_requires_saved_login() -> None:
@@ -154,7 +156,10 @@ def test_local_outlook_authentication_can_request_login() -> None:
     account = Mock(is_authenticated=False)
     account.authenticate.return_value = True
     assert otg.authenticate_outlook(account) is account
-    account.authenticate.assert_called_once_with(scopes=otg.config.outlook_scopes)
+    account.authenticate.assert_called_once_with(
+        requested_scopes=otg.config.outlook_scopes,
+        redirect_uri=otg.config.outlook_redirect_uri,
+    )
     account.con.refresh_token.assert_called_once_with()
     account.authenticate.return_value = False
     with pytest.raises(RuntimeError, match="not completed"):

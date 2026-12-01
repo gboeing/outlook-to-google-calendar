@@ -28,7 +28,7 @@ def create_outlook_account() -> Any:
         token_path=config.outlook_token_path,
         token_filename=config.outlook_token_filename,
     )
-    return Account(credentials, token_backend=token_backend)
+    return Account(credentials, tenant_id=config.outlook_tenant_id, token_backend=token_backend)
 
 
 def authenticate_outlook(account: Any, *, interactive: bool = True) -> Any:
@@ -55,7 +55,10 @@ def authenticate_outlook(account: Any, *, interactive: bool = True) -> Any:
         if not interactive:
             msg = "Outlook sign-in is required. Sign in locally and upload the token file."
             raise RuntimeError(msg)
-        if not account.authenticate(scopes=config.outlook_scopes):
+        if not account.authenticate(
+            requested_scopes=config.outlook_scopes,
+            redirect_uri=config.outlook_redirect_uri,
+        ):
             msg = "Outlook sign-in was not completed."
             raise RuntimeError(msg)
 
